@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ferretería El Gringo 3.0 — Demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #0f172a;
+  --navy-2: #1e293b;
+  --orange: #f97316;
+  --orange-dark: #ea580c;
+  --green: #16a34a;
+  --red: #dc2626;
+  --gray: #64748b;
+  --light: #f1f5f9;
+  --border: #e2e8f0;
+  --radius: 12px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: Inter, system-ui, sans-serif; background: var(--light); color: var(--navy); }
+a { text-decoration: none; color: inherit; }
+button { font-family: inherit; cursor: pointer; }
+
+header {
+  background: var(--navy); color: #fff;
+  position: sticky; top: 0; z-index: 100;
+  box-shadow: 0 2px 8px rgba(0,0,0,.15);
+}
+.header-inner {
+  max-width: 1280px; margin: 0 auto;
+  display: flex; align-items: center; gap: 16px;
+  padding: 12px 20px;
+}
+.logo { font-weight: 800; font-size: 20px; display: flex; align-items: center; gap: 8px; }
+.logo em { font-style: normal; color: var(--orange); }
+.search-wrap { flex: 1; position: relative; max-width: 560px; }
+.search-wrap input {
+  width: 100%; padding: 11px 16px 11px 42px;
+  border: none; border-radius: 999px; font-size: 14px; outline: none;
+}
+.search-wrap .icon { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--gray); }
+.suggestions {
+  position: absolute; top: 100%; left: 0; right: 0;
+  background: #fff; color: var(--navy); border-radius: 12px; margin-top: 6px;
+  box-shadow: 0 12px 40px rgba(0,0,0,.18); max-height: 340px; overflow: auto;
+  display: none; z-index: 200;
+}
+.suggestions.show { display: block; }
+.sug-item { padding: 10px 14px; display: flex; gap: 10px; align-items: center; border-bottom: 1px solid var(--border); cursor: pointer; }
+.sug-item:hover { background: #fff7ed; }
+.sug-item img { width: 36px; height: 36px; object-fit: contain; border-radius: 6px; background: #f8fafc; }
+.sug-item .name { font-weight: 600; font-size: 13px; }
+.sug-item .meta { font-size: 11px; color: var(--gray); }
+.sug-item .price { font-weight: 700; color: var(--green); margin-left: auto; }
+.header-actions { display: flex; align-items: center; gap: 10px; }
+.user-btn, .cart-btn {
+  background: transparent; color: #fff; border: 1px solid rgba(255,255,255,.25);
+  padding: 8px 14px; border-radius: 999px; font-weight: 600; font-size: 13px;
+}
+.cart-btn { background: var(--orange); border-color: var(--orange); }
+.cart-count { background: #fff; color: var(--orange); font-size: 11px; font-weight: 800; padding: 2px 6px; border-radius: 99px; margin-left: 4px; }
+
+.cats { background: #fff; border-bottom: 1px solid var(--border); overflow-x: auto; }
+.cats-inner { max-width: 1280px; margin: 0 auto; display: flex; gap: 6px; padding: 10px 20px; }
+.cat-btn {
+  border: 1px solid var(--border); background: #fff; padding: 7px 14px;
+  border-radius: 999px; font-size: 13px; font-weight: 600; white-space: nowrap;
+}
+.cat-btn.active, .cat-btn:hover { background: var(--navy); color: #fff; border-color: var(--navy); }
+
+main { max-width: 1280px; margin: 0 auto; padding: 24px 20px; }
+
+.offers {
+  background: linear-gradient(135deg, var(--navy) 0%, #1e3a5f 100%);
+  color: #fff; border-radius: var(--radius); padding: 22px 26px;
+  display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;
+}
+.offers h2 { font-size: 20px; margin-bottom: 4px; }
+.offers p { opacity: .85; font-size: 14px; }
+.offers button { background: var(--orange); color: #fff; border: none; padding: 10px 18px; border-radius: 999px; font-weight: 700; }
+
+.section-title { font-size: 18px; font-weight: 800; margin-bottom: 14px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 14px; }
+.card { background: #fff; border-radius: var(--radius); border: 1px solid var(--border); overflow: hidden; display: flex; flex-direction: column; transition: .15s; }
+.card:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0,0,0,.08); }
+.card-img { height: 140px; background: #f8fafc; display: flex; align-items: center; justify-content: center; position: relative; }
+.card-img img { max-width: 75%; max-height: 75%; object-fit: contain; }
+.badge-stock { position: absolute; top: 8px; left: 8px; font-size: 10px; font-weight: 800; padding: 3px 7px; border-radius: 5px; }
+.badge-stock.ok { background: #dcfce7; color: #166534; }
+.badge-stock.low { background: #fef9c3; color: #854d0e; }
+.badge-stock.out { background: #fee2e2; color: #991b1b; }
+.card-body { padding: 12px; flex: 1; display: flex; flex-direction: column; }
+.card-code { font-size: 10px; color: var(--gray); font-weight: 600; }
+.card-name { font-weight: 700; font-size: 13px; margin: 3px 0 6px; line-height: 1.3; flex: 1; }
+.card-price { font-size: 16px; font-weight: 800; color: var(--green); }
+.card-price s { font-size: 12px; color: var(--gray); font-weight: 500; margin-left: 4px; }
+.card-actions { display: flex; gap: 6px; margin-top: 8px; }
+.btn-add { flex: 1; background: var(--orange); color: #fff; border: none; padding: 9px; border-radius: 8px; font-weight: 700; font-size: 12px; }
+.btn-add:disabled { background: #cbd5e1; cursor: not-allowed; }
+.qty { display: flex; align-items: center; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+.qty button { width: 28px; height: 32px; border: none; background: #f1f5f9; font-weight: 700; }
+.qty input { width: 32px; text-align: center; border: none; font-weight: 700; font-size: 13px; }
+
+.intel-box { background: #fff; border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; margin-bottom: 24px; }
+.intel-box h3 { margin-bottom: 6px; }
+.intel-box p { color: var(--gray); font-size: 13px; margin-bottom: 10px; }
+.intel-box textarea { width: 100%; min-height: 90px; border: 1px solid var(--border); border-radius: 10px; padding: 10px; font-size: 14px; resize: vertical; }
+.intel-actions { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+.intel-actions button { border: none; border-radius: 999px; padding: 9px 16px; font-weight: 700; font-size: 13px; }
+.btn-primary { background: var(--orange); color: #fff; }
+.btn-sec { background: var(--navy); color: #fff; }
+
+.extra { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 28px; }
+.extra-card { background: #fff; border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; }
+.extra-card h3 { margin-bottom: 6px; }
+.extra-card p { color: var(--gray); font-size: 13px; margin-bottom: 10px; }
+.ship-opts { display: flex; gap: 6px; flex-wrap: wrap; }
+.ship-opt { border: 2px solid var(--border); border-radius: 8px; padding: 8px 12px; font-size: 12px; font-weight: 600; background: #fff; cursor: pointer; }
+.ship-opt.selected { border-color: var(--orange); background: #fff7ed; }
+
+footer { background: var(--navy); color: #94a3b8; text-align: center; padding: 20px; margin-top: 36px; font-size: 12px; }
+
+.overlay { position: fixed; inset: 0; background: rgba(15,23,42,.55); z-index: 300; display: none; }
+.overlay.show { display: block; }
+.modal {
+  position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
+  background: #fff; border-radius: 16px; padding: 24px; width: min(480px, 92vw);
+  z-index: 400; display: none; max-height: 90vh; overflow: auto;
+}
+.modal.show { display: block; }
+.modal h3 { margin-bottom: 12px; }
+.modal input, .modal select { width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px; margin-bottom: 10px; font-size: 14px; }
+.modal .row { display: flex; gap: 8px; }
+.modal .row button { flex: 1; padding: 11px; border: none; border-radius: 8px; font-weight: 700; }
+.btn-green { background: var(--green); color: #fff; }
+.btn-navy { background: var(--navy); color: #fff; }
+
+.cart-panel {
+  position: fixed; top: 0; right: 0; width: min(400px, 100%); height: 100%;
+  background: #fff; z-index: 400; transform: translateX(100%); transition: .25s;
+  display: flex; flex-direction: column;
+}
+.cart-panel.open { transform: translateX(0); }
+.cart-header { padding: 14px 18px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+.cart-items { flex: 1; overflow: auto; padding: 12px 18px; }
+.cart-item { display: flex; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--border); }
+.cart-item img { width: 48px; height: 48px; object-fit: contain; background: #f8fafc; border-radius: 6px; }
+.cart-item .name { font-weight: 600; font-size: 13px; }
+.cart-item .price { color: var(--green); font-weight: 700; font-size: 13px; }
+.cart-footer { padding: 14px 18px; border-top: 1px solid var(--border); }
+.total { display: flex; justify-content: space-between; font-size: 17px; font-weight: 800; margin-bottom: 10px; }
+.btn-checkout { width: 100%; background: var(--green); color: #fff; border: none; padding: 13px; border-radius: 10px; font-weight: 800; }
+
+.chat-fab {
+  position: fixed; bottom: 20px; right: 20px; width: 56px; height: 56px;
+  background: var(--navy); color: #fff; border: none; border-radius: 50%;
+  font-size: 24px; box-shadow: 0 6px 20px rgba(0,0,0,.25); z-index: 90;
+}
+.chat-box {
+  position: fixed; bottom: 86px; right: 20px; width: 320px; max-height: 420px;
+  background: #fff; border-radius: 16px; box-shadow: 0 12px 40px rgba(0,0,0,.2);
+  display: none; flex-direction: column; z-index: 90; overflow: hidden;
+}
+.chat-box.open { display: flex; }
+.chat-header { background: var(--navy); color: #fff; padding: 12px 14px; font-weight: 700; }
+.chat-msgs { flex: 1; padding: 12px; overflow: auto; font-size: 13px; }
+.chat-msgs .bot { background: #f1f5f9; padding: 8px 10px; border-radius: 10px; margin-bottom: 8px; }
+.chat-input { display: flex; border-top: 1px solid var(--border); }
+.chat-input input { flex: 1; border: none; padding: 10px; outline: none; }
+.chat-input button { border: none; background: var(--orange); color: #fff; padding: 0 14px; font-weight: 700; }
+
+@media (max-width: 768px) {
+  .header-inner { flex-wrap: wrap; }
+  .search-wrap { order: 3; max-width: none; flex: 1 1 100%; }
+  .extra { grid-template-columns: 1fr; }
+  .offers { flex-direction: column; text-align: center; gap: 10px; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="logo">🔧 El Gringo <em>3.0</em></div>
+    <div class="search-wrap">
+      <span class="icon">🔍</span>
+      <input type="text" id="search" placeholder="Buscar por nombre o código…" autocomplete="off">
+      <div class="suggestions" id="suggestions"></div>
+    </div>
+    <div class="header-actions">
+      <button class="user-btn" id="userBtn" onclick="openLogin()">👤 Invitado</button>
+      <button class="cart-btn" onclick="openCart()">🛒 <span class="cart-count" id="cartCount">0</span></button>
+    </div>
+  </div>
+</header>
+
+<div class="cats"><div class="cats-inner" id="cats"></div></div>
+
+<main>
+  <div class="offers">
+    <div>
+      <h2>Ofertas de la semana</h2>
+      <p>Precios especiales con stock actualizado.</p>
+    </div>
+    <button onclick="filterCat('ofertas')">Ver ofertas</button>
+  </div>
+
+  <div class="intel-box">
+    <h3>🧠 Buscador inteligente de listas</h3>
+    <p>Pegá una lista (una línea por producto). El sistema busca coincidencias.</p>
+    <textarea id="intelText" placeholder="Ej:&#10;10 tarugos 6&#10;2 pinceles 30&#10;1 látex blanco 20 litros"></textarea>
+    <div class="intel-actions">
+      <button class="btn-primary" onclick="runIntelligent()">Buscar materiales</button>
+      <button class="btn-sec" onclick="document.getElementById('intelText').value=''">Limpiar</button>
+    </div>
+    <div id="intelResults" style="margin-top:12px;"></div>
+  </div>
+
+  <h2 class="section-title" id="sectionTitle">Todos los productos</h2>
+  <div class="grid" id="grid"></div>
+
+  <div class="extra">
+    <div class="extra-card">
+      <h3>🚚 Envío</h3>
+      <p>Elegí cómo querés recibir el pedido.</p>
+      <div class="ship-opts">
+        <div class="ship-opt selected" data-cost="0">Retiro en local — Gratis</div>
+        <div class="ship-opt" data-cost="3500">Moto — $3.500</div>
+        <div class="ship-opt" data-cost="10000">Flete auto — $10.000</div>
+      </div>
+    </div>
+    <div class="extra-card">
+      <h3>⭐ Club Socios</h3>
+      <p>3% de devolución. Consultá tu saldo (usuarios de prueba abajo).</p>
+      <button class="btn-add" style="max-width:180px" onclick="openLogin()">Ingresar / Consultar</button>
+    </div>
+  </div>
+</main>
+
+<footer>
+  Ferretería El Gringo 3.0 — Demo · Alta Gracia, Córdoba<br>
+  Usuarios de prueba: admin/admin123 · socio/socio123
+</footer>
+
+<div class="overlay" id="overlay" onclick="closeAll()"></div>
+<aside class="cart-panel" id="cartPanel">
+  <div class="cart-header">
+    <h3>Carrito</h3>
+    <button onclick="closeCart()" style="border:none;background:none;font-size:22px;">×</button>
+  </div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="cart-footer">
+    <div class="total"><span>Total</span><span id="cartTotal">$0</span></div>
+    <button class="btn-checkout" onclick="openCheckout()">Finalizar compra</button>
+  </div>
+</aside>
+
+<div class="modal" id="loginModal">
+  <h3>Ingresar</h3>
+  <p style="font-size:13px;color:#64748b;margin-bottom:12px;">Usuarios de prueba: <b>admin / admin123</b> · <b>socio / socio123</b></p>
+  <input id="loginUser" placeholder="Usuario">
+  <input id="loginPass" type="password" placeholder="Contraseña">
+  <div class="row">
+    <button class="btn-navy" onclick="doLogin()">Entrar</button>
+    <button onclick="closeLogin()" style="background:#e2e8f0;">Cancelar</button>
+  </div>
+  <p id="loginMsg" style="margin-top:10px;font-size:13px;color:#dc2626;"></p>
+</div>
+
+<div class="modal" id="checkoutModal">
+  <h3>Checkout</h3>
+  <input id="chkName" placeholder="Nombre completo">
+  <input id="chkPhone" placeholder="Teléfono / WhatsApp">
+  <input id="chkAddress" placeholder="Dirección (si es envío)">
+  <select id="chkPay">
+    <option value="efectivo">Efectivo al retirar</option>
+    <option value="transferencia">Transferencia</option>
+    <option value="mp">Mercado Pago (simulado)</option>
+  </select>
+  <div class="row">
+    <button class="btn-green" onclick="confirmOrder()">Confirmar pedido</button>
+    <button onclick="closeCheckout()" style="background:#e2e8f0;">Volver</button>
+  </div>
+  <p id="chkMsg" style="margin-top:10px;font-size:13px;"></p>
+</div>
+
+<button class="chat-fab" onclick="toggleChat()">💬</button>
+<div class="chat-box" id="chatBox">
+  <div class="chat-header">Asistente El Gringo</div>
+  <div class="chat-msgs" id="chatMsgs">
+    <div class="bot">Hola. Puedo ayudarte a buscar productos o armar un presupuesto. (Demo — futuro chatbot real)</div>
+  </div>
+  <div class="chat-input">
+    <input id="chatInput" placeholder="Escribí tu consulta…" onkeydown="if(event.key==='Enter')sendChat()">
+    <button onclick="sendChat()">Enviar</button>
+  </div>
+</div>
+
+<script>
+const USERS = {
+  admin: { pass: "admin123", role: "admin", name: "Admin", saldo: 0 },
+  socio: { pass: "socio123", role: "socio", name: "Socio Demo", saldo: 12500 }
+};
+let currentUser = null;
+try { currentUser = JSON.parse(localStorage.getItem("eg_user") || "null"); } catch(e){}
+
+const PRODUCTS = [
+  { id:1, code:"JUTA.UP-1055", name:"Mezclador de pintura", cat:"pintureria", price:9628, old:11074, stock:0, offer:true, img:"https://placehold.co/200x200/f8fafc/64748b?text=Mezclador" },
+  { id:2, code:"DAF.P6018", name:"Pintura aerosol negro satinado x 250", cat:"pintureria", price:2450, stock:12, offer:false, img:"https://placehold.co/200x200/f8fafc/64748b?text=Aerosol" },
+  { id:3, code:"MICAM.308", name:"Pintura al agua azul x 4kg", cat:"pintureria", price:8900, stock:5, offer:true, img:"https://placehold.co/200x200/f8fafc/64748b?text=Pintura" },
+  { id:4, code:"MICAM.297", name:"Pintura al agua blanca x 4kg", cat:"pintureria", price:7200, stock:8, offer:false, img:"https://placehold.co/200x200/f8fafc/64748b?text=Blanca" },
+  { id:5, code:"TAR.6", name:"Tarugo nylon 6mm x 100u", cat:"ferreteria", price:1850, stock:40, offer:true, img:"https://placehold.co/200x200/f8fafc/64748b?text=Tarugos" },
+  { id:6, code:"PIN.30", name:"Pincel 30mm cerda natural", cat:"pintureria", price:980, stock:25, offer:false, img:"https://placehold.co/200x200/f8fafc/64748b?text=Pincel" },
+  { id:7, code:"LAT.20", name:"Látex blanco 20 litros", cat:"pintureria", price:28500, old:32000, stock:6, offer:true, img:"https://placehold.co/200x200/f8fafc/64748b?text=Latex" },
+  { id:8, code:"TOR.8", name:"Tornillo autoperforante 8x1 x 100u", cat:"ferreteria", price:2100, stock:30, offer:false, img:"https://placehold.co/200x200/f8fafc/64748b?text=Tornillos" },
+  { id:9, code:"CEM.50", name:"Cemento Portland 50kg", cat:"corralon", price:8900, stock:15, offer:false, img:"https://placehold.co/200x200/f8fafc/64748b?text=Cemento" },
+  { id:10, code:"CAL.25", name:"Cal hidratada 25kg", cat:"corralon", price:3200, stock:20, offer:true, img:"https://placehold.co/200x200/f8fafc/64748b?text=Cal" },
+  { id:11, code:"CAB.2.5", name:"Cable unipolar 2.5mm x metro", cat:"electricidad", price:450, stock:100, offer:false, img:"https://placehold.co/200x200/f8fafc/64748b?text=Cable" },
+  { id:12, code:"LLA.12", name:"Llave combinada 12mm", cat:"herramientas", price:3400, stock:7, offer:false, img:"https://placehold.co/200x200/f8fafc/64748b?text=Llave" },
+];
+
+const CATS = [
+  { id:"todos", name:"Todos" },
+  { id:"ofertas", name:"Ofertas" },
+  { id:"pintureria", name:"Pinturería" },
+  { id:"ferreteria", name:"Ferretería" },
+  { id:"corralon", name:"Corralón" },
+  { id:"electricidad", name:"Electricidad" },
+  { id:"herramientas", name:"Herramientas" },
+];
+
+let cart = [];
+try { cart = JSON.parse(localStorage.getItem("eg_cart") || "[]"); } catch(e){}
+let currentCat = "todos";
+let searchTerm = "";
+
+function money(n){ return "$" + Number(n).toLocaleString("es-AR"); }
+function saveCart(){ localStorage.setItem("eg_cart", JSON.stringify(cart)); }
+
+function renderUser(){
+  const btn = document.getElementById("userBtn");
+  if(currentUser) btn.textContent = "👤 " + currentUser.name + (currentUser.role==="socio" ? " · $" + currentUser.saldo.toLocaleString("es-AR") : "");
+  else btn.textContent = "👤 Invitado";
+}
+
+function renderCats(){
+  document.getElementById("cats").innerHTML = CATS.map(c =>
+    `<button class="cat-btn ${c.id===currentCat?'active':''}" onclick="filterCat('${c.id}')">${c.name}</button>`
+  ).join("");
+}
+
+function stockBadge(s){
+  if(s<=0) return `<span class="badge-stock out">SIN STOCK</span>`;
+  if(s<=5) return `<span class="badge-stock low">Últimas ${s}</span>`;
+  return `<span class="badge-stock ok">Stock: ${s}</span>`;
+}
+
+function renderGrid(){
+  let list = PRODUCTS.filter(p => {
+    if(currentCat==="ofertas" && !p.offer) return false;
+    if(currentCat!=="todos" && currentCat!=="ofertas" && p.cat!==currentCat) return false;
+    if(searchTerm){
+      const t = searchTerm.toLowerCase();
+      return p.name.toLowerCase().includes(t) || p.code.toLowerCase().includes(t);
+    }
+    return true;
+  });
+  document.getElementById("sectionTitle").textContent =
+    currentCat==="ofertas" ? "Ofertas" :
+    currentCat==="todos" ? (searchTerm ? `Resultados: “${searchTerm}”` : "Todos los productos") :
+    (CATS.find(c=>c.id===currentCat)?.name || "Productos");
+
+  document.getElementById("grid").innerHTML = list.length ? list.map(p => `
+    <div class="card">
+      <div class="card-img">${stockBadge(p.stock)}<img src="${p.img}" alt=""></div>
+      <div class="card-body">
+        <div class="card-code">${p.code}</div>
+        <div class="card-name">${p.name}</div>
+        <div class="card-price">${money(p.price)}${p.old?` <s>${money(p.old)}</s>`:""}</div>
+        <div class="card-actions">
+          <div class="qty">
+            <button onclick="chgQty(${p.id},-1)">−</button>
+            <input id="q${p.id}" value="1" readonly>
+            <button onclick="chgQty(${p.id},1)">+</button>
+          </div>
+          <button class="btn-add" ${p.stock<=0?"disabled":""} onclick="addToCart(${p.id})">Agregar</button>
+        </div>
+      </div>
+    </div>
+  `).join("") : `<p style="grid-column:1/-1;color:#64748b;padding:30px;text-align:center;">Sin resultados.</p>`;
+}
+
+function filterCat(id){
+  currentCat = id; searchTerm = "";
+  document.getElementById("search").value = "";
+  document.getElementById("suggestions").classList.remove("show");
+  renderCats(); renderGrid();
+}
+
+function chgQty(id, d){
+  const inp = document.getElementById("q"+id);
+  let v = Math.max(1, (parseInt(inp.value)||1) + d);
+  const p = PRODUCTS.find(x=>x.id===id);
+  if(p && v > p.stock) v = Math.max(1, p.stock);
+  inp.value = v;
+}
+
+function addToCart(id){
+  const p = PRODUCTS.find(x=>x.id===id);
+  if(!p || p.stock<=0) return;
+  const qty = parseInt(document.getElementById("q"+id).value) || 1;
+  const existing = cart.find(x=>x.id===id);
+  if(existing) existing.qty = Math.min(p.stock, existing.qty + qty);
+  else cart.push({ ...p, qty });
+  saveCart(); updateCart(); openCart();
+}
+
+function updateCart(){
+  document.getElementById("cartCount").textContent = cart.reduce((s,i)=>s+i.qty,0);
+  const items = document.getElementById("cartItems");
+  items.innerHTML = cart.length ? cart.map(i => `
+    <div class="cart-item">
+      <img src="${i.img}" alt="">
+      <div style="flex:1">
+        <div class="name">${i.name}</div>
+        <div class="price">${money(i.price)} × ${i.qty}</div>
+      </div>
+      <button onclick="removeFromCart(${i.id})" style="border:none;background:none;color:#dc2626;font-size:18px;">×</button>
+    </div>
+  `).join("") : `<p style="color:#64748b;text-align:center;padding:30px;">Carrito vacío</p>`;
+  const total = cart.reduce((s,i)=>s + i.price*i.qty, 0);
+  document.getElementById("cartTotal").textContent = money(total);
+}
+
+function removeFromCart(id){ cart = cart.filter(x=>x.id!==id); saveCart(); updateCart(); }
+
+function openCart(){ document.getElementById("cartPanel").classList.add("open"); document.getElementById("overlay").classList.add("show"); }
+function closeCart(){ document.getElementById("cartPanel").classList.remove("open"); document.getElementById("overlay").classList.remove("show"); }
+function closeAll(){ closeCart(); closeLogin(); closeCheckout(); }
+
+function openLogin(){ document.getElementById("loginModal").classList.add("show"); document.getElementById("overlay").classList.add("show"); document.getElementById("loginMsg").textContent=""; }
+function closeLogin(){ document.getElementById("loginModal").classList.remove("show"); if(!document.getElementById("checkoutModal").classList.contains("show")) document.getElementById("overlay").classList.remove("show"); }
+function doLogin(){
+  const u = document.getElementById("loginUser").value.trim().toLowerCase();
+  const p = document.getElementById("loginPass").value;
+  const user = USERS[u];
+  if(user && user.pass === p){
+    currentUser = { ...user, username: u };
+    localStorage.setItem("eg_user", JSON.stringify(currentUser));
+    renderUser(); closeLogin();
+    alert("Bienvenido " + currentUser.name + (currentUser.role==="socio" ? " · Saldo: $" + currentUser.saldo.toLocaleString("es-AR") : ""));
+  } else {
+    document.getElementById("loginMsg").textContent = "Usuario o contraseña incorrectos.";
+  }
+}
+
+function openCheckout(){
+  if(!cart.length) return alert("El carrito está vacío");
+  document.getElementById("checkoutModal").classList.add("show");
+  document.getElementById("overlay").classList.add("show");
+  document.getElementById("chkMsg").textContent = "";
+}
+function closeCheckout(){ document.getElementById("checkoutModal").classList.remove("show"); document.getElementById("overlay").classList.remove("show"); }
+function confirmOrder(){
+  const name = document.getElementById("chkName").value.trim();
+  const phone = document.getElementById("chkPhone").value.trim();
+  if(!name || !phone){ document.getElementById("chkMsg").textContent = "Completá nombre y teléfono."; document.getElementById("chkMsg").style.color="#dc2626"; return; }
+  const pay = document.getElementById("chkPay").value;
+  const total = cart.reduce((s,i)=>s+i.price*i.qty,0);
+  document.getElementById("chkMsg").style.color="#16a34a";
+  document.getElementById("chkMsg").textContent = "Pedido registrado (demo). Total: " + money(total) + " · Pago: " + pay + ". En producción se enviaría a WhatsApp / se generaría el pago.";
+  cart = []; saveCart(); updateCart();
+  setTimeout(closeCheckout, 1800);
+}
+
+function runIntelligent(){
+  const text = document.getElementById("intelText").value.trim();
+  if(!text) return;
+  const lines = text.split(/\n+/).map(l=>l.trim()).filter(Boolean);
+  const results = lines.map(line => {
+    const q = line.toLowerCase().replace(/\d+/g,"").trim();
+    const matches = PRODUCTS.filter(p => p.name.toLowerCase().includes(q) || p.code.toLowerCase().includes(q)).slice(0,3);
+    return { line, matches };
+  });
+  document.getElementById("intelResults").innerHTML = results.map(r => `
+    <div style="margin-bottom:10px;padding:10px;background:#f8fafc;border-radius:8px;">
+      <b>${r.line}</b>
+      ${r.matches.length ? r.matches.map(m => `<div style="font-size:13px;margin-top:4px;">→ ${m.name} (${m.code}) · ${money(m.price)} · Stock: ${m.stock} <button onclick="addToCart(${m.id})" style="margin-left:6px;border:none;background:#f97316;color:#fff;padding:3px 8px;border-radius:6px;font-size:11px;">Agregar</button></div>`).join("") : `<div style="color:#dc2626;font-size:13px;">Sin coincidencias claras</div>`}
+    </div>
+  `).join("");
+}
+
+const searchInput = document.getElementById("search");
+const sugBox = document.getElementById("suggestions");
+let sugTimer;
+searchInput.addEventListener("input", () => {
+  clearTimeout(sugTimer);
+  const q = searchInput.value.trim().toLowerCase();
+  if(q.length < 2){ sugBox.classList.remove("show"); return; }
+  sugTimer = setTimeout(() => {
+    const matches = PRODUCTS.filter(p => p.name.toLowerCase().includes(q) || p.code.toLowerCase().includes(q)).slice(0,7);
+    if(!matches.length){ sugBox.classList.remove("show"); return; }
+    sugBox.innerHTML = matches.map(p => `
+      <div class="sug-item" onclick="selectSug(${p.id})">
+        <img src="${p.img}" alt="">
+        <div><div class="name">${p.name}</div><div class="meta">${p.code} · Stock ${p.stock}</div></div>
+        <div class="price">${money(p.price)}</div>
+      </div>
+    `).join("");
+    sugBox.classList.add("show");
+  }, 160);
+});
+searchInput.addEventListener("keydown", e => {
+  if(e.key==="Enter"){
+    searchTerm = searchInput.value.trim();
+    currentCat = "todos";
+    sugBox.classList.remove("show");
+    renderCats(); renderGrid();
+  }
+});
+function selectSug(id){
+  const p = PRODUCTS.find(x=>x.id===id);
+  searchInput.value = p.name; searchTerm = p.name; currentCat = "todos";
+  sugBox.classList.remove("show"); renderCats(); renderGrid();
+}
+document.addEventListener("click", e => { if(!e.target.closest(".search-wrap")) sugBox.classList.remove("show"); });
+
+document.querySelectorAll(".ship-opt").forEach(el => {
+  el.addEventListener("click", () => {
+    document.querySelectorAll(".ship-opt").forEach(x=>x.classList.remove("selected"));
+    el.classList.add("selected");
+  });
+});
+
+function toggleChat(){ document.getElementById("chatBox").classList.toggle("open"); }
+function sendChat(){
+  const inp = document.getElementById("chatInput");
+  const txt = inp.value.trim();
+  if(!txt) return;
+  const msgs = document.getElementById("chatMsgs");
+  msgs.innerHTML += `<div style="text-align:right;margin-bottom:8px;"><span style="background:#fff7ed;padding:8px 10px;border-radius:10px;display:inline-block;">${txt}</span></div>`;
+  inp.value = "";
+  setTimeout(() => {
+    const reply = "Busqué en el catálogo. Probá el buscador de arriba o pegá una lista en el Buscador inteligente. (Chatbot real próximamente)";
+    msgs.innerHTML += `<div class="bot">${reply}</div>`;
+    msgs.scrollTop = msgs.scrollHeight;
+  }, 400);
+}
+
+renderUser(); renderCats(); renderGrid(); updateCart();
+</script>
+</body>
+</html>
