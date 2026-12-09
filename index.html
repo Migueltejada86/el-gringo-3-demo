@@ -12,15 +12,17 @@
   --navy-2: #1e293b;
   --orange: #f97316;
   --orange-dark: #ea580c;
-  --green: #16a34a;
-  --red: #dc2626;
-  --gray: #64748b;
-  --light: #f1f5f9;
-  --border: #e2e8f0;
+  --green: #22c55e;
+  --red: #ef4444;
+  --gray: #94a3b8;
+  --bg: #0b1220;
+  --card: #111827;
+  --border: #1f2937;
+  --text: #e5e7eb;
   --radius: 12px;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
-body { font-family: Inter, system-ui, sans-serif; background: var(--light); color: var(--navy); }
+body { font-family: Inter, system-ui, sans-serif; background: var(--bg); color: var(--text); }
 a { text-decoration: none; color: inherit; }
 button { font-family: inherit; cursor: pointer; }
 
@@ -39,19 +41,20 @@ header {
 .search-wrap { flex: 1; position: relative; max-width: 560px; }
 .search-wrap input {
   width: 100%; padding: 11px 16px 11px 42px;
-  border: none; border-radius: 999px; font-size: 14px; outline: none;
+  border: 1px solid var(--border); border-radius: 999px; font-size: 14px; outline: none;
+  background: #1f2937; color: var(--text);
 }
 .search-wrap .icon { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--gray); }
 .suggestions {
   position: absolute; top: 100%; left: 0; right: 0;
-  background: #fff; color: var(--navy); border-radius: 12px; margin-top: 6px;
-  box-shadow: 0 12px 40px rgba(0,0,0,.18); max-height: 340px; overflow: auto;
-  display: none; z-index: 200;
+  background: var(--card); color: var(--text); border-radius: 12px; margin-top: 6px;
+  box-shadow: 0 12px 40px rgba(0,0,0,.4); max-height: 340px; overflow: auto;
+  display: none; z-index: 200; border: 1px solid var(--border);
 }
 .suggestions.show { display: block; }
 .sug-item { padding: 10px 14px; display: flex; gap: 10px; align-items: center; border-bottom: 1px solid var(--border); cursor: pointer; }
-.sug-item:hover { background: #fff7ed; }
-.sug-item img { width: 36px; height: 36px; object-fit: contain; border-radius: 6px; background: #f8fafc; }
+.sug-item:hover { background: #1f2937; }
+.sug-item img { width: 36px; height: 36px; object-fit: contain; border-radius: 6px; background: #1f2937; }
 .sug-item .name { font-weight: 600; font-size: 13px; }
 .sug-item .meta { font-size: 11px; color: var(--gray); }
 .sug-item .price { font-weight: 700; color: var(--green); margin-left: auto; }
@@ -63,13 +66,13 @@ header {
 .cart-btn { background: var(--orange); border-color: var(--orange); }
 .cart-count { background: #fff; color: var(--orange); font-size: 11px; font-weight: 800; padding: 2px 6px; border-radius: 99px; margin-left: 4px; }
 
-.cats { background: #fff; border-bottom: 1px solid var(--border); overflow-x: auto; }
+.cats { background: var(--navy-2); border-bottom: 1px solid var(--border); overflow-x: auto; }
 .cats-inner { max-width: 1280px; margin: 0 auto; display: flex; gap: 6px; padding: 10px 20px; }
 .cat-btn {
-  border: 1px solid var(--border); background: #fff; padding: 7px 14px;
+  border: 1px solid var(--border); background: transparent; color: var(--text); padding: 7px 14px;
   border-radius: 999px; font-size: 13px; font-weight: 600; white-space: nowrap;
 }
-.cat-btn.active, .cat-btn:hover { background: var(--navy); color: #fff; border-color: var(--navy); }
+.cat-btn.active, .cat-btn:hover { background: var(--orange); color: #fff; border-color: var(--orange); }
 
 main { max-width: 1280px; margin: 0 auto; padding: 24px 20px; }
 
@@ -84,9 +87,9 @@ main { max-width: 1280px; margin: 0 auto; padding: 24px 20px; }
 
 .section-title { font-size: 18px; font-weight: 800; margin-bottom: 14px; }
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 14px; }
-.card { background: #fff; border-radius: var(--radius); border: 1px solid var(--border); overflow: hidden; display: flex; flex-direction: column; transition: .15s; }
-.card:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0,0,0,.08); }
-.card-img { height: 140px; background: #f8fafc; display: flex; align-items: center; justify-content: center; position: relative; }
+.card { background: var(--card); border-radius: var(--radius); border: 1px solid var(--border); overflow: hidden; display: flex; flex-direction: column; transition: .15s; }
+.card:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0,0,0,.3); }
+.card-img { height: 140px; background: #0f172a; display: flex; align-items: center; justify-content: center; position: relative; }
 .card-img img { max-width: 75%; max-height: 75%; object-fit: contain; }
 .badge-stock { position: absolute; top: 8px; left: 8px; font-size: 10px; font-weight: 800; padding: 3px 7px; border-radius: 5px; }
 .badge-stock.ok { background: #dcfce7; color: #166534; }
@@ -101,25 +104,25 @@ main { max-width: 1280px; margin: 0 auto; padding: 24px 20px; }
 .btn-add { flex: 1; background: var(--orange); color: #fff; border: none; padding: 9px; border-radius: 8px; font-weight: 700; font-size: 12px; }
 .btn-add:disabled { background: #cbd5e1; cursor: not-allowed; }
 .qty { display: flex; align-items: center; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
-.qty button { width: 28px; height: 32px; border: none; background: #f1f5f9; font-weight: 700; }
-.qty input { width: 32px; text-align: center; border: none; font-weight: 700; font-size: 13px; }
+.qty button { width: 28px; height: 32px; border: none; background: #1f2937; color: var(--text); font-weight: 700; }
+.qty input { width: 32px; text-align: center; border: none; font-weight: 700; font-size: 13px; background: #0f172a; color: var(--text); }
 
-.intel-box { background: #fff; border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; margin-bottom: 24px; }
+.intel-box { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; margin-bottom: 24px; }
 .intel-box h3 { margin-bottom: 6px; }
 .intel-box p { color: var(--gray); font-size: 13px; margin-bottom: 10px; }
-.intel-box textarea { width: 100%; min-height: 90px; border: 1px solid var(--border); border-radius: 10px; padding: 10px; font-size: 14px; resize: vertical; }
+.intel-box textarea { width: 100%; min-height: 90px; border: 1px solid var(--border); border-radius: 10px; padding: 10px; font-size: 14px; resize: vertical; background: #0f172a; color: var(--text); }
 .intel-actions { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
 .intel-actions button { border: none; border-radius: 999px; padding: 9px 16px; font-weight: 700; font-size: 13px; }
 .btn-primary { background: var(--orange); color: #fff; }
 .btn-sec { background: var(--navy); color: #fff; }
 
 .extra { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 28px; }
-.extra-card { background: #fff; border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; }
+.extra-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; }
 .extra-card h3 { margin-bottom: 6px; }
 .extra-card p { color: var(--gray); font-size: 13px; margin-bottom: 10px; }
 .ship-opts { display: flex; gap: 6px; flex-wrap: wrap; }
-.ship-opt { border: 2px solid var(--border); border-radius: 8px; padding: 8px 12px; font-size: 12px; font-weight: 600; background: #fff; cursor: pointer; }
-.ship-opt.selected { border-color: var(--orange); background: #fff7ed; }
+.ship-opt { border: 2px solid var(--border); border-radius: 8px; padding: 8px 12px; font-size: 12px; font-weight: 600; background: #0f172a; color: var(--text); cursor: pointer; }
+.ship-opt.selected { border-color: var(--orange); background: #1c1917; }
 
 footer { background: var(--navy); color: #94a3b8; text-align: center; padding: 20px; margin-top: 36px; font-size: 12px; }
 
@@ -127,12 +130,12 @@ footer { background: var(--navy); color: #94a3b8; text-align: center; padding: 2
 .overlay.show { display: block; }
 .modal {
   position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
-  background: #fff; border-radius: 16px; padding: 24px; width: min(480px, 92vw);
-  z-index: 400; display: none; max-height: 90vh; overflow: auto;
+  background: var(--card); color: var(--text); border-radius: 16px; padding: 24px; width: min(480px, 92vw);
+  z-index: 400; display: none; max-height: 90vh; overflow: auto; border: 1px solid var(--border);
 }
 .modal.show { display: block; }
 .modal h3 { margin-bottom: 12px; }
-.modal input, .modal select { width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px; margin-bottom: 10px; font-size: 14px; }
+.modal input, .modal select { width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px; margin-bottom: 10px; font-size: 14px; background: #0f172a; color: var(--text); }
 .modal .row { display: flex; gap: 8px; }
 .modal .row button { flex: 1; padding: 11px; border: none; border-radius: 8px; font-weight: 700; }
 .btn-green { background: var(--green); color: #fff; }
@@ -140,14 +143,14 @@ footer { background: var(--navy); color: #94a3b8; text-align: center; padding: 2
 
 .cart-panel {
   position: fixed; top: 0; right: 0; width: min(400px, 100%); height: 100%;
-  background: #fff; z-index: 400; transform: translateX(100%); transition: .25s;
-  display: flex; flex-direction: column;
+  background: var(--card); color: var(--text); z-index: 400; transform: translateX(100%); transition: .25s;
+  display: flex; flex-direction: column; border-left: 1px solid var(--border);
 }
 .cart-panel.open { transform: translateX(0); }
 .cart-header { padding: 14px 18px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
 .cart-items { flex: 1; overflow: auto; padding: 12px 18px; }
 .cart-item { display: flex; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--border); }
-.cart-item img { width: 48px; height: 48px; object-fit: contain; background: #f8fafc; border-radius: 6px; }
+.cart-item img { width: 48px; height: 48px; object-fit: contain; background: #0f172a; border-radius: 6px; }
 .cart-item .name { font-weight: 600; font-size: 13px; }
 .cart-item .price { color: var(--green); font-weight: 700; font-size: 13px; }
 .cart-footer { padding: 14px 18px; border-top: 1px solid var(--border); }
@@ -161,15 +164,15 @@ footer { background: var(--navy); color: #94a3b8; text-align: center; padding: 2
 }
 .chat-box {
   position: fixed; bottom: 86px; right: 20px; width: 320px; max-height: 420px;
-  background: #fff; border-radius: 16px; box-shadow: 0 12px 40px rgba(0,0,0,.2);
-  display: none; flex-direction: column; z-index: 90; overflow: hidden;
+  background: var(--card); color: var(--text); border-radius: 16px; box-shadow: 0 12px 40px rgba(0,0,0,.4);
+  display: none; flex-direction: column; z-index: 90; overflow: hidden; border: 1px solid var(--border);
 }
 .chat-box.open { display: flex; }
 .chat-header { background: var(--navy); color: #fff; padding: 12px 14px; font-weight: 700; }
 .chat-msgs { flex: 1; padding: 12px; overflow: auto; font-size: 13px; }
-.chat-msgs .bot { background: #f1f5f9; padding: 8px 10px; border-radius: 10px; margin-bottom: 8px; }
+.chat-msgs .bot { background: #1f2937; padding: 8px 10px; border-radius: 10px; margin-bottom: 8px; }
 .chat-input { display: flex; border-top: 1px solid var(--border); }
-.chat-input input { flex: 1; border: none; padding: 10px; outline: none; }
+.chat-input input { flex: 1; border: none; padding: 10px; outline: none; background: #0f172a; color: var(--text); }
 .chat-input button { border: none; background: var(--orange); color: #fff; padding: 0 14px; font-weight: 700; }
 
 @media (max-width: 768px) {
@@ -265,9 +268,9 @@ footer { background: var(--navy); color: #94a3b8; text-align: center; padding: 2
   <input id="loginPass" type="password" placeholder="Contraseña">
   <div class="row">
     <button class="btn-navy" onclick="doLogin()">Entrar</button>
-    <button onclick="closeLogin()" style="background:#e2e8f0;">Cancelar</button>
+    <button onclick="closeLogin()" style="background:#e2e8f0;color:#111;">Cancelar</button>
   </div>
-  <p id="loginMsg" style="margin-top:10px;font-size:13px;color:#dc2626;"></p>
+  <p id="loginMsg" style="margin-top:10px;font-size:13px;color:#ef4444;"></p>
 </div>
 
 <div class="modal" id="checkoutModal">
@@ -282,7 +285,7 @@ footer { background: var(--navy); color: #94a3b8; text-align: center; padding: 2
   </select>
   <div class="row">
     <button class="btn-green" onclick="confirmOrder()">Confirmar pedido</button>
-    <button onclick="closeCheckout()" style="background:#e2e8f0;">Volver</button>
+    <button onclick="closeCheckout()" style="background:#e2e8f0;color:#111;">Volver</button>
   </div>
   <p id="chkMsg" style="margin-top:10px;font-size:13px;"></p>
 </div>
@@ -308,18 +311,18 @@ let currentUser = null;
 try { currentUser = JSON.parse(localStorage.getItem("eg_user") || "null"); } catch(e){}
 
 const PRODUCTS = [
-  { id:1, code:"JUTA.UP-1055", name:"Mezclador de pintura", cat:"pintureria", price:9628, old:11074, stock:0, offer:true, img:"https://placehold.co/200x200/f8fafc/64748b?text=Mezclador" },
-  { id:2, code:"DAF.P6018", name:"Pintura aerosol negro satinado x 250", cat:"pintureria", price:2450, stock:12, offer:false, img:"https://placehold.co/200x200/f8fafc/64748b?text=Aerosol" },
-  { id:3, code:"MICAM.308", name:"Pintura al agua azul x 4kg", cat:"pintureria", price:8900, stock:5, offer:true, img:"https://placehold.co/200x200/f8fafc/64748b?text=Pintura" },
-  { id:4, code:"MICAM.297", name:"Pintura al agua blanca x 4kg", cat:"pintureria", price:7200, stock:8, offer:false, img:"https://placehold.co/200x200/f8fafc/64748b?text=Blanca" },
-  { id:5, code:"TAR.6", name:"Tarugo nylon 6mm x 100u", cat:"ferreteria", price:1850, stock:40, offer:true, img:"https://placehold.co/200x200/f8fafc/64748b?text=Tarugos" },
-  { id:6, code:"PIN.30", name:"Pincel 30mm cerda natural", cat:"pintureria", price:980, stock:25, offer:false, img:"https://placehold.co/200x200/f8fafc/64748b?text=Pincel" },
-  { id:7, code:"LAT.20", name:"Látex blanco 20 litros", cat:"pintureria", price:28500, old:32000, stock:6, offer:true, img:"https://placehold.co/200x200/f8fafc/64748b?text=Latex" },
-  { id:8, code:"TOR.8", name:"Tornillo autoperforante 8x1 x 100u", cat:"ferreteria", price:2100, stock:30, offer:false, img:"https://placehold.co/200x200/f8fafc/64748b?text=Tornillos" },
-  { id:9, code:"CEM.50", name:"Cemento Portland 50kg", cat:"corralon", price:8900, stock:15, offer:false, img:"https://placehold.co/200x200/f8fafc/64748b?text=Cemento" },
-  { id:10, code:"CAL.25", name:"Cal hidratada 25kg", cat:"corralon", price:3200, stock:20, offer:true, img:"https://placehold.co/200x200/f8fafc/64748b?text=Cal" },
-  { id:11, code:"CAB.2.5", name:"Cable unipolar 2.5mm x metro", cat:"electricidad", price:450, stock:100, offer:false, img:"https://placehold.co/200x200/f8fafc/64748b?text=Cable" },
-  { id:12, code:"LLA.12", name:"Llave combinada 12mm", cat:"herramientas", price:3400, stock:7, offer:false, img:"https://placehold.co/200x200/f8fafc/64748b?text=Llave" },
+  { id:1, code:"JUTA.UP-1055", name:"Mezclador de pintura", cat:"pintureria", price:9628, old:11074, stock:0, offer:true, img:"https://placehold.co/200x200/1f2937/94a3b8?text=Mezclador" },
+  { id:2, code:"DAF.P6018", name:"Pintura aerosol negro satinado x 250", cat:"pintureria", price:2450, stock:12, offer:false, img:"https://placehold.co/200x200/1f2937/94a3b8?text=Aerosol" },
+  { id:3, code:"MICAM.308", name:"Pintura al agua azul x 4kg", cat:"pintureria", price:8900, stock:5, offer:true, img:"https://placehold.co/200x200/1f2937/94a3b8?text=Pintura" },
+  { id:4, code:"MICAM.297", name:"Pintura al agua blanca x 4kg", cat:"pintureria", price:7200, stock:8, offer:false, img:"https://placehold.co/200x200/1f2937/94a3b8?text=Blanca" },
+  { id:5, code:"TAR.6", name:"Tarugo nylon 6mm x 100u", cat:"ferreteria", price:1850, stock:40, offer:true, img:"https://placehold.co/200x200/1f2937/94a3b8?text=Tarugos" },
+  { id:6, code:"PIN.30", name:"Pincel 30mm cerda natural", cat:"pintureria", price:980, stock:25, offer:false, img:"https://placehold.co/200x200/1f2937/94a3b8?text=Pincel" },
+  { id:7, code:"LAT.20", name:"Látex blanco 20 litros", cat:"pintureria", price:28500, old:32000, stock:6, offer:true, img:"https://placehold.co/200x200/1f2937/94a3b8?text=Latex" },
+  { id:8, code:"TOR.8", name:"Tornillo autoperforante 8x1 x 100u", cat:"ferreteria", price:2100, stock:30, offer:false, img:"https://placehold.co/200x200/1f2937/94a3b8?text=Tornillos" },
+  { id:9, code:"CEM.50", name:"Cemento Portland 50kg", cat:"corralon", price:8900, stock:15, offer:false, img:"https://placehold.co/200x200/1f2937/94a3b8?text=Cemento" },
+  { id:10, code:"CAL.25", name:"Cal hidratada 25kg", cat:"corralon", price:3200, stock:20, offer:true, img:"https://placehold.co/200x200/1f2937/94a3b8?text=Cal" },
+  { id:11, code:"CAB.2.5", name:"Cable unipolar 2.5mm x metro", cat:"electricidad", price:450, stock:100, offer:false, img:"https://placehold.co/200x200/1f2937/94a3b8?text=Cable" },
+  { id:12, code:"LLA.12", name:"Llave combinada 12mm", cat:"herramientas", price:3400, stock:7, offer:false, img:"https://placehold.co/200x200/1f2937/94a3b8?text=Llave" },
 ];
 
 const CATS = [
@@ -390,7 +393,7 @@ function renderGrid(){
         </div>
       </div>
     </div>
-  `).join("") : `<p style="grid-column:1/-1;color:#64748b;padding:30px;text-align:center;">Sin resultados.</p>`;
+  `).join("") : `<p style="grid-column:1/-1;color:#94a3b8;padding:30px;text-align:center;">Sin resultados.</p>`;
 }
 
 function filterCat(id){
@@ -428,9 +431,9 @@ function updateCart(){
         <div class="name">${i.name}</div>
         <div class="price">${money(i.price)} × ${i.qty}</div>
       </div>
-      <button onclick="removeFromCart(${i.id})" style="border:none;background:none;color:#dc2626;font-size:18px;">×</button>
+      <button onclick="removeFromCart(${i.id})" style="border:none;background:none;color:#ef4444;font-size:18px;">×</button>
     </div>
-  `).join("") : `<p style="color:#64748b;text-align:center;padding:30px;">Carrito vacío</p>`;
+  `).join("") : `<p style="color:#94a3b8;text-align:center;padding:30px;">Carrito vacío</p>`;
   const total = cart.reduce((s,i)=>s + i.price*i.qty, 0);
   document.getElementById("cartTotal").textContent = money(total);
 }
@@ -467,10 +470,10 @@ function closeCheckout(){ document.getElementById("checkoutModal").classList.rem
 function confirmOrder(){
   const name = document.getElementById("chkName").value.trim();
   const phone = document.getElementById("chkPhone").value.trim();
-  if(!name || !phone){ document.getElementById("chkMsg").textContent = "Completá nombre y teléfono."; document.getElementById("chkMsg").style.color="#dc2626"; return; }
+  if(!name || !phone){ document.getElementById("chkMsg").textContent = "Completá nombre y teléfono."; document.getElementById("chkMsg").style.color="#ef4444"; return; }
   const pay = document.getElementById("chkPay").value;
   const total = cart.reduce((s,i)=>s+i.price*i.qty,0);
-  document.getElementById("chkMsg").style.color="#16a34a";
+  document.getElementById("chkMsg").style.color="#22c55e";
   document.getElementById("chkMsg").textContent = "Pedido registrado (demo). Total: " + money(total) + " · Pago: " + pay + ". En producción se enviaría a WhatsApp / se generaría el pago.";
   cart = []; saveCart(); updateCart();
   setTimeout(closeCheckout, 1800);
@@ -486,9 +489,9 @@ function runIntelligent(){
     return { line, matches };
   });
   document.getElementById("intelResults").innerHTML = results.map(r => `
-    <div style="margin-bottom:10px;padding:10px;background:#f8fafc;border-radius:8px;">
+    <div style="margin-bottom:10px;padding:10px;background:#0f172a;border-radius:8px;border:1px solid #1f2937;">
       <b>${r.line}</b>
-      ${r.matches.length ? r.matches.map(m => `<div style="font-size:13px;margin-top:4px;">→ ${m.name} (${m.code}) · ${money(m.price)} · Stock: ${m.stock} <button onclick="addToCart(${m.id})" style="margin-left:6px;border:none;background:#f97316;color:#fff;padding:3px 8px;border-radius:6px;font-size:11px;">Agregar</button></div>`).join("") : `<div style="color:#dc2626;font-size:13px;">Sin coincidencias claras</div>`}
+      ${r.matches.length ? r.matches.map(m => `<div style="font-size:13px;margin-top:4px;">→ ${m.name} (${m.code}) · ${money(m.price)} · Stock: ${m.stock} <button onclick="addToCart(${m.id})" style="margin-left:6px;border:none;background:#f97316;color:#fff;padding:3px 8px;border-radius:6px;font-size:11px;">Agregar</button></div>`).join("") : `<div style="color:#ef4444;font-size:13px;">Sin coincidencias claras</div>`}
     </div>
   `).join("");
 }
@@ -541,7 +544,7 @@ function sendChat(){
   const txt = inp.value.trim();
   if(!txt) return;
   const msgs = document.getElementById("chatMsgs");
-  msgs.innerHTML += `<div style="text-align:right;margin-bottom:8px;"><span style="background:#fff7ed;padding:8px 10px;border-radius:10px;display:inline-block;">${txt}</span></div>`;
+  msgs.innerHTML += `<div style="text-align:right;margin-bottom:8px;"><span style="background:#1c1917;padding:8px 10px;border-radius:10px;display:inline-block;">${txt}</span></div>`;
   inp.value = "";
   setTimeout(() => {
     const reply = "Busqué en el catálogo. Probá el buscador de arriba o pegá una lista en el Buscador inteligente. (Chatbot real próximamente)";
